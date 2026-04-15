@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mechatronics MCQ Quiz</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .question { margin-bottom: 20px; }
+    .correct { color: green; }
+    .wrong { color: red; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<h1>Mechatronics Quiz</h1>
+<form id="quizForm"></form>
+
+<button onclick="submitQuiz()">Submit</button>
+<h2 id="result"></h2>
+
+<script>
+const questions = [
+["Key idea behind Digital Mechatronics?",["A","B","C","D"],"B"],
+["Brain of a mechatronic system?",["A","B","C","D"],"C"],
+["Limitation of current AGVs?",["A","B","C","D"],"C"],
+["Core hardware controller?",["A","B","C","D"],"C"],
+["Highest weighted assessment?",["A","B","C","D"],"C"],
+["Role of custom PCB?",["A","B","C","D"],"C"],
+["Robot will NOT perform?",["A","B","C","D"],"C"],
+["When bring Windows laptop?",["A","B","C","D"],"B"],
+["Microcontroller is on a?",["A","B","C","D"],"B"],
+["Stores variables?",["A","B","C","D"],"B"],
+["Microcontroller characteristic?",["A","B","C","D"],"C"],
+["Beginner-friendly board?",["A","B","C","D"],"B"],
+["Digital signals?",["A","B","C","D"],"B"],
+["GPIO stands for?",["A","B","C","D"],"C"],
+["Quantization?",["A","B","C","D"],"C"],
+["Max value 12-bit ADC?",["A","B","C","D"],"B"],
+["Voltage per step?",["A","B","C","D"],"C"],
+["PWM controlled by?",["A","B","C","D"],"B"],
+["50% duty cycle?",["A","B","C","D"],"C"],
+["Protocol SCLK MOSI?",["A","B","C","D"],"C"],
+["LED ON function?",["A","B","C","D"],"C"],
+["Button pressed PULL_UP?",["A","B","C","D"],"B"],
+["Frequency unit?",["A","B","C","D"],"C"],
+["Motor GPIO unsafe?",["A","B","C","D"],"B"],
+["Power formula?",["A","B","C","D"],"C"],
+["Motor type high efficiency?",["A","B","C","D"],"B"],
+["Servo purpose?",["A","B","C","D"],"B"],
+["Stepper motion?",["A","B","C","D"],"B"],
+["Motor driver purpose?",["A","B","C","D"],"B"],
+["Separate power supplies?",["A","B","C","D"],"B"],
+["Shared reference?",["A","B","C","D"],"C"],
+["AIN1 HIGH AIN2 LOW?",["A","B","C","D"],"C"],
+["Max PWM freq?",["A","B","C","D"],"B"],
+["PWM duty vs power?",["A","B","C","D"],"B"],
+["STBY pin?",["A","B","C","D"],"B"],
+["Sensor converts to?",["A","B","C","D"],"B"],
+["Closed-loop?",["A","B","C","D"],"B"],
+["Active sensor?",["A","B","C","D"],"B"],
+["LiDAR medium?",["A","B","C","D"],"C"],
+["Ultrasonic formula?",["A","B","C","D"],"B"],
+["Best in fog?",["A","B","C","D"],"B"],
+["White IR reflect?",["A","B","C","D"],"B"],
+["010 line sensor?",["A","B","C","D"],"C"],
+["Detect liquids?",["A","B","C","D"],"B"],
+["Hall sensor needs?",["A","B","C","D"],"B"],
+["Quadrature encoder?",["A","B","C","D"],"B"],
+["IMU components?",["A","B","C","D"],"B"],
+["TCS34725 protocol?",["A","B","C","D"],"C"],
+["Speed of sound const?",["A","B","C","D"],"B"],
+["I2C address?",["A","B","C","D"],"B"]
+];
+
+const optionsText = [
+["High-speed computing","Interaction between mechanics, electronics, and software","Automated manufacturing","Cloud-based robotics"],
+["Mechanical structure","Physical interface","Software","Actuators"],
+["Cannot detect obstacles","Cannot follow markers","Cannot navigate around obstacles","Cannot identify colors"],
+["Arduino Uno","ESP32","Raspberry Pi Pico 2","STM32"],
+["Weekly Labs","Autonomous Task","Final Exam","SOLIDWORKS"],
+["Generate control logic","Act as sensor","Integrate components","Replace MCU"],
+["Identify color","Follow line","Fly","Detect obstacles"],
+["Week 1","Week 7","Tutorials","Final exam"],
+["Server","Single chip","Motherboard","VM"],
+["CPU","RAM","ROM","ADC"],
+["Multi-program","High power","Real-time","OS dependent"],
+["ESP32","Arduino","STM32","Pico"],
+["Continuous","0/1","Frequency","Temp"],
+["Peripheral IO","Global IO","General Purpose IO","Graphical"],
+["Snapshot","Max voltage","Discrete steps","Binary to hex"],
+["1023","4095","65535","255"],
+["0.805V","1.65mV","0.805mV","3.3mV"],
+["Voltage","Timing","Resistance","Amplitude"],
+["0%","25%","50%","100%"],
+["UART","I2C","SPI","CAN"],
+["high()","on()","value(1)","output()"],
+["1","0","3.3","1024"],
+["MHz","kHz","Hz","ms"],
+["0V","Low current","Analog only","No PWM"],
+["V/I","I/V","VI","V²I"],
+["DC","Brushless","Servo","Stepper"],
+["Speed","Position","Steps","Fields"],
+["Smooth","Steps","Temp","One direction"],
+["Program MCU","High current","Voltage","Sound"],
+["Speed","Reduce noise","Ground","Voltage"],
+["Batteries","Resistors","Common ground","Encoder"],
+["Stop","Brake","CW","CCW"],
+["10kHz","100kHz","1MHz","500Hz"],
+["Decrease","Increase","Constant","Zero"],
+["LOW","HIGH","12V","Output"],
+["Motion","Electrical","Heat","Magnetic"],
+["Simple","Feedback","No output","Fixed"],
+["Passive","Active","Inductive","Capacitive"],
+["Radio","Sound","Laser","Magnetic"],
+["Time×Speed","(Time×Speed)/2","Light/time","0.0343/time"],
+["LiDAR","Radar","Vision","Ultrasonic"],
+["Low","High","0","Magnetic"],
+["Marker","Right","Centered","Dead end"],
+["Inductive","Capacitive","Hall","QTR"],
+["Laser","Magnet","Radio","Pressure"],
+["1","2","3","0"],
+["LiDAR","Accel+Gyro","Hall","Photo"],
+["SPI","UART","I2C","CAN"],
+["343","0.0343","1500","0.5"],
+["0x80","0x29","0x10","0x00"]
+];
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((q, i) => {
+  let div = document.createElement("div");
+  div.classList.add("question");
+  div.innerHTML = `<p>${i+1}. ${q[0]}</p>`;
+  q[1].forEach((opt, j) => {
+    div.innerHTML += `<label>
+      <input type="radio" name="q${i}" value="${opt}"> 
+      ${opt}) ${optionsText[i][j]}
+    </label><br>`;
+  });
+  form.appendChild(div);
+});
+
+function submitQuiz(){
+  let score = 0;
+  questions.forEach((q, i) => {
+    let selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if(selected && selected.value === q[2]) score++;
+  });
+  document.getElementById("result").innerText = 
+    `Score: ${score} / ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
